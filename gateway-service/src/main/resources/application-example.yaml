@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: gateway-service
+
+gateway:
+  rotas:
+    usuarios: http://localhost:8081
+    auth: http://localhost:8081
+    treinos: http://localhost:8082
+    metricas: http://localhost:8083
+
+  rotas-publicas:
+    - /api/usuarios
+    - /api/auth
+
+jwt:
+  # Gere uma chave com: openssl rand -base64 32
+  # Precisa ser a MESMA do usuario-service
+  secret: ${JWT_SECRET:COLOQUE_AQUI_SUA_CHAVE_BASE64}
+  expiration: ${JWT_EXPIRATION:7200000}

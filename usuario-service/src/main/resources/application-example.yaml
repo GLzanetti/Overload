@@ -1,0 +1,30 @@
+# Modelo de configuração do usuario-service.
+# Copie este arquivo para application.yaml (mesma pasta) e ajuste os valores.
+# O application.yaml real fica no .gitignore; só este .example é versionado.
+
+spring:
+  application:
+    name: usuario-service
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/overload_usuarios}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:troque_pela_senha_do_postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: ${SERVER_PORT:8081}
+
+jwt:
+  # Gere uma chave real com: openssl rand -base64 32
+  # Precisa ser a mesma usada pelo gateway-service para validar os tokens.
+  secret: ${JWT_SECRET:troque_por_uma_chave_base64_gerada_com_openssl}
+  # Tempo de expiração em milissegundos (7200000 = 2 horas)
+  expiration: ${JWT_EXPIRATION:7200000}
