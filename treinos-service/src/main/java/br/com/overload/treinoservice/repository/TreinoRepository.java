@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface TreinoRepository extends JpaRepository<Treino, Long> {
 
-    Optional<Treino> findByUsuarioIdAndNome(Long usuarioId, String nome);
+    Optional<Treino> findByUsuarioIdAndNomeIgnoreCase(Long usuarioId, String nome);
     Optional<Treino> findByIdAndUsuarioIdAndAtivoTrue(Long id, Long usuarioId);
     List<Treino> findByUsuarioIdAndAtivoTrue(Long usuarioId);
 
