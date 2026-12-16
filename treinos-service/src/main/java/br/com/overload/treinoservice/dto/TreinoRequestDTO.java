@@ -1,12 +1,13 @@
 package br.com.overload.treinoservice.dto;
 
+import br.com.overload.treinoservice.constants.Mensagens;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class TreinoRequestDTO {
 
-    @NotBlank
-    @Size(max = 100)
+    @NotBlank(message = Mensagens.NOME_OBRIGATORIO)
+    @Size(max = 100, message = Mensagens.NOME_OBRIGATORIO_MAXIMO)
     private String nome;
 
     public TreinoRequestDTO() {
