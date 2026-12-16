@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 public class TreinoRequestDTO {
 
     @NotBlank(message = Mensagens.NOME_OBRIGATORIO)
-    @Size(max = 100, message = Mensagens.NOME_OBRIGATORIO_MAXIMO)
+    @Size(max = 100, message = Mensagens.NOME_TAMANHO_MAXIMO)
     private String nome;
 
     public TreinoRequestDTO() {

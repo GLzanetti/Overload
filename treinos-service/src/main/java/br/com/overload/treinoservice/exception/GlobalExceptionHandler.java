@@ -11,11 +11,14 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.time.Instant;
 import java.util.stream.Collectors;
@@ -44,7 +47,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponseDTO> tratamentoTreinoNaoEncontradoException(TreinoNaoEncontradoException e, HttpServletRequest request){
         ErrorResponseDTO errorResponseDTO = createDTO(404, e.getMessage(), request.getRequestURI(), "TREINO_NAO_ENCONTRADO");
 
-        log.warn("Treino não encontrado em {}", request.getRequestURI());
+        log.debug("Treino não encontrado em {}", request.getRequestURI());
 
         return new ResponseEntity<>(errorResponseDTO, HttpStatus.NOT_FOUND);
     }
@@ -96,6 +99,33 @@ public class GlobalExceptionHandler {
         log.warn("A operação conflita com dados já existentes em {}", request.getRequestURI(), e);
 
         return new ResponseEntity<>(errorResponseDTO, HttpStatus.CONFLICT);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponseDTO> tratamentoNoResourceFoundException(NoResourceFoundException e, HttpServletRequest request){
+        ErrorResponseDTO errorResponseDTO = createDTO(404, Mensagens.ROTA_NAO_ENCONTRADA, request.getRequestURI(), "ROTA_NAO_ENCONTRADA");
+
+        log.warn("Essa rota não foi encontrada em {}", request.getRequestURI());
+
+        return new ResponseEntity<>(errorResponseDTO, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponseDTO> tratamentoHttpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException e, HttpServletRequest request){
+        ErrorResponseDTO errorResponseDTO = createDTO(405, String.format(Mensagens.METODO_NAO_SUPORTADO, e.getMessage()), request.getRequestURI(), "METODO_NAO_SUPORTADO");
+
+        log.info("Esse tipo de metodo Http {} não é suportado em {}", e.getMethod(), request.getRequestURI());
+
+        return new ResponseEntity<>(errorResponseDTO, HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponseDTO> tratamentoHttpMediaTypeNotSupportedException(HttpMediaTypeNotSupportedException e, HttpServletRequest request){
+        ErrorResponseDTO errorResponseDTO = createDTO(415, Mensagens.TIPO_CONTEUDO_NAO_SUPORTADO, request.getRequestURI(), "TIPO_CONTEUDO_NAO_SUPORTADO");
+
+        log.warn("Esse tipo de midia não é suportado em {}", request.getRequestURI());
+
+        return new ResponseEntity<>(errorResponseDTO, HttpStatus.UNSUPPORTED_MEDIA_TYPE);
     }
 
     @ExceptionHandler(Exception.class)
